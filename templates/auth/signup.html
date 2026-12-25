@@ -15,6 +15,7 @@
         </p>
 
         <form class="auth-form" method="POST" action="{{ url_for('signup') }}">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
             <p id="server-error" class="error-message">
                 {% if error %}
@@ -54,6 +55,9 @@
                         id="password"
                         name="password"
                         placeholder="Create a password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
                         required>
 
                     <span class="toggle-password" data-target="password">
@@ -73,6 +77,9 @@
                         id="confirm-password"
                         name="confirm_password"
                         placeholder="Confirm your password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
                         required>
 
                     <span class="toggle-password" data-target="confirm-password">
