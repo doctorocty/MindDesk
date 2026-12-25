@@ -70,6 +70,9 @@ def signup():
         if len(full_name) > 100 or len(email) > 254:
             return render_template("auth/signup.html", error="Please check the length of your details.")
 
+        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+            return render_template("auth/signup.html", error="Please enter a valid email address.")
+
         if password != confirm_password:
             return render_template("auth/signup.html", error="Passwords do not match.")
 
