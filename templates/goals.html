@@ -2,7 +2,7 @@
 
 {% block title %}Goals{% endblock %}
 
-{% block content %}
+{% block content %}\n<button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i><span>Dark</span></button>
 
 <div class="goals-page">
 
@@ -22,117 +22,16 @@
             </p>
         </div>
 
-        <a
-            href="{{ url_for('dashboard') }}"
-            class="goals-back-button">
-
-            <i class="fa-solid fa-arrow-left"></i>
-
-            Dashboard
-
-        </a>
-
-    </div>
-
-
-    <!-- CREATE GOAL -->
-
-    <section class="goals-create-card">
-
-        <div class="goals-section-heading">
-
-            <div class="goals-section-icon">
-
-    <img
-        src="{{ url_for(
-            'static',
-            filename='media/goals-icon.png'
-        ) }}"
-        alt="Goals">
-
-</div>
-
-            <div>
-
-                <h2>
-                    Create a Goal
-                </h2>
-
-                <p>
-                    What would you like to accomplish?
-                </p>
-
-            </div>
-
+        <div class="feature-header-actions">
+            <button type="button" class="notes-add-button" data-modal-open="goal-create-modal">
+                <i class="fa-solid fa-plus"></i> New Goal
+            </button>
+            <a href="{{ url_for('dashboard') }}" class="goals-back-button">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
         </div>
 
-
-        <form
-            method="POST"
-            action="{{ url_for('create_goal_route') }}"
-            class="goal-form">
-
-            <div class="goal-form-field">
-
-                <label for="goalTitle">
-                    Goal title
-                </label>
-
-                <input
-                    id="goalTitle"
-                    type="text"
-                    name="title"
-                    placeholder="e.g. Learn Python"
-                    required>
-
-            </div>
-
-
-            <div class="goal-form-field">
-
-                <label for="goalDescription">
-                    Description
-                </label>
-
-                <textarea
-                    id="goalDescription"
-                    name="description"
-                    placeholder="Add some details about this goal..."></textarea>
-
-            </div>
-
-
-            <div class="goal-form-row">
-
-                <div class="goal-form-field">
-
-                    <label for="goalDate">
-                        Target date
-                    </label>
-
-                    <input
-                        id="goalDate"
-                        type="date"
-                        name="target_date">
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="goal-submit-button">
-
-                    <i class="fa-solid fa-plus"></i>
-
-                    Add Goal
-
-                </button>
-
-            </div>
-
-        </form>
-
-    </section>
+    </div>
 
 
     <!-- GOALS -->
@@ -385,5 +284,29 @@ document.addEventListener(
 </script>
 
 
+
+<div class="feature-modal" id="goal-create-modal" data-modal>
+    <div class="feature-modal-backdrop" data-modal-close></div>
+    <section class="feature-modal-card" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+        <button type="button" class="feature-modal-close" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <p class="goals-eyebrow">YOUR PROGRESS</p>
+        <h2 id="goal-modal-title">Create a goal</h2>
+        <form method="POST" action="{{ url_for('create_goal_route') }}" class="goal-form feature-modal-form">
+            <div class="goal-form-field">
+                <label for="modal-goal-title">Goal title</label>
+                <input id="modal-goal-title" type="text" name="title" placeholder="e.g. Learn Python" required>
+            </div>
+            <div class="goal-form-field">
+                <label for="modal-goal-description">Description</label>
+                <textarea id="modal-goal-description" name="description" placeholder="What would you like to accomplish?"></textarea>
+            </div>
+            <div class="goal-form-field">
+                <label for="modal-goal-date">Target date</label>
+                <input id="modal-goal-date" type="date" name="target_date">
+            </div>
+            <button type="submit" class="goal-submit-button"><i class="fa-solid fa-plus"></i> Add Goal</button>
+        </form>
+    </section>
+</div>
 
 {% endblock %}
