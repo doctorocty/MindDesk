@@ -95,6 +95,7 @@
                                 method="POST"
                                 class="note-delete-form"
                                 onsubmit="return confirm('Delete this note?');">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
                                 <button
                                     type="submit"
@@ -193,6 +194,7 @@
             action="{{ url_for('create_note_route') }}"
             method="POST"
             id="note-form">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
             <div class="notes-form-group">
 
