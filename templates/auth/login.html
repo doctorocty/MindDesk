@@ -15,6 +15,7 @@
         </p>
 
         <form class="auth-form" method="POST" action="{{ url_for('login') }}">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
             <p id="server-error" class="error-message">
                 {% if error %}
