@@ -2,7 +2,7 @@
 
 {% block title %}Dashboard MindDesk{% endblock %}
 
-{% block content %}
+{% block content %}\n<button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i><span>Dark</span></button>
 
 <div class="dashboard-page">
 
@@ -513,15 +513,9 @@
 {% endif %}
 
 
-                <a
-    href="{{ url_for('goals') }}"
-    class="panel-action goal-action">
-
-    <i class="fa-solid fa-plus"></i>
-
-    Add Goal
-
-</a>
+                <button type="button" class="panel-action goal-action" data-modal-open="dashboardGoalModal">
+    <i class="fa-solid fa-plus"></i> Add Goal
+</button>
 
             </section>
 
@@ -946,6 +940,26 @@
 
 </div>
 
+<div class="dashboard-modal" id="dashboardGoalModal" data-modal>
+    <div class="dashboard-modal-overlay" data-modal-close></div>
+    <section class="dashboard-modal-card" role="dialog" aria-modal="true" aria-labelledby="dashboardGoalTitle">
+        <button type="button" class="dashboard-modal-close" data-modal-close aria-label="Close">&times;</button>
+        <p class="panel-eyebrow">YOUR PROGRESS</p>
+        <h2 id="dashboardGoalTitle">Create a goal</h2>
+        <form method="POST" action="{{ url_for('create_goal_route') }}" class="dashboard-task-form">
+            <label>Goal title
+                <input type="text" name="title" placeholder="What would you like to accomplish?" required>
+            </label>
+            <label>Description
+                <textarea name="description" placeholder="Add a little more detail..."></textarea>
+            </label>
+            <label>Target date
+                <input type="date" name="target_date">
+            </label>
+            <button type="submit" class="dashboard-modal-submit">Add Goal</button>
+        </form>
+    </section>
+</div>
 
 <script>
 
