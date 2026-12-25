@@ -394,6 +394,15 @@ document.addEventListener("DOMContentLoaded", function () {
         closeModal
     );
 
+    const modalBackdrop = modal.querySelector(".notes-modal-backdrop");
+    if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", closeModal);
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeModal();
+    });
+
 
     modal.addEventListener(
         "click",
