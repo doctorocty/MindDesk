@@ -64,9 +64,18 @@ href="{{ url_for('static', filename='css/components.css') }}">
     rel="stylesheet"
     href="{{ url_for('static', filename='css/focus.css') }}">
 
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("minddesk-theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (_) {}
+      })();
+    </script>
 </head>
 
-<body>
+<body class="minddesk-app">
 
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
