@@ -2,7 +2,7 @@
 
 {% block title %}Tasks{% endblock %}
 
-{% block content %}
+{% block content %}\n<button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i><span>Dark</span></button>
 
 <div class="tasks-page">
 
@@ -26,143 +26,16 @@
 
             </div>
 
-            <a
-                href="{{ url_for('dashboard') }}"
-                class="tasks-back-button">
-
-                <i class="fa-solid fa-arrow-left"></i>
-                Dashboard
-
-            </a>
-
-        </header>
-
-        <section class="task-create-card">
-
-            <div class="task-create-header">
-
-                <div>
-
-                    <p class="task-section-label">
-                        NEW TASK
-                    </p>
-
-                    <h2>
-                        What needs to be done?
-                    </h2>
-
-                </div>
-
-                <img
-                    src="{{ url_for('static', filename='media/task-icon.png') }}"
-                    alt="Task"
-                    class="task-header-icon">
-
+            <div class="feature-header-actions">
+                <button type="button" class="notes-add-button" data-modal-open="task-create-modal">
+                    <i class="fa-solid fa-plus"></i> New Task
+                </button>
+                <a href="{{ url_for('dashboard') }}" class="tasks-back-button">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </a>
             </div>
 
-
-            <form
-                action="{{ url_for('create_task_route') }}"
-                method="POST"
-                class="task-form">
-
-
-                <div class="task-form-title">
-
-                    <label for="title">
-                        Task title
-                    </label>
-
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        placeholder="e.g. Finish Physics homework"
-                        maxlength="150"
-                        required>
-
-                </div>
-
-
-                <div class="task-form-description">
-
-                    <label for="description">
-                        Description
-                        <span>Optional</span>
-                    </label>
-
-                    <textarea
-                        id="description"
-                        name="description"
-                        placeholder="Add a little more detail..."
-                        rows="3"></textarea>
-
-                </div>
-
-
-                <div class="task-form-row">
-
-
-                    <div class="task-form-field">
-
-                        <label for="due_date">
-                            Due date
-                        </label>
-
-                        <input
-                            type="date"
-                            id="due_date"
-                            name="due_date">
-
-                    </div>
-
-
-                    <div class="task-form-field">
-
-                        <label for="priority">
-                            Priority
-                        </label>
-
-                        <select
-                            id="priority"
-                            name="priority">
-
-                            <option value="low">
-                                Low
-                            </option>
-
-                            <option
-                                value="medium"
-                                selected>
-
-                                Medium
-
-                            </option>
-
-                            <option value="high">
-                                High
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="create-task-button">
-
-                        <i class="fa-solid fa-plus"></i>
-
-                        Add Task
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </section>
+        </header>
 
         <section class="task-list-section">
 
@@ -320,6 +193,40 @@
 
     </main>
 
+</div>
+
+<div class="feature-modal" id="task-create-modal" data-modal>
+    <div class="feature-modal-backdrop" data-modal-close></div>
+    <section class="feature-modal-card" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+        <button type="button" class="feature-modal-close" data-modal-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <p class="task-section-label">NEW TASK</p>
+        <h2 id="task-modal-title">Add a task</h2>
+        <form action="{{ url_for('create_task_route') }}" method="POST" class="task-form feature-modal-form">
+            <div class="task-form-title">
+                <label for="modal-task-title">Task title</label>
+                <input type="text" id="modal-task-title" name="title" placeholder="What do you need to do?" maxlength="150" required>
+            </div>
+            <div class="task-form-description">
+                <label for="modal-task-description">Description <span>Optional</span></label>
+                <textarea id="modal-task-description" name="description" placeholder="Add a little more detail..." rows="4"></textarea>
+            </div>
+            <div class="feature-modal-row">
+                <div class="task-form-field">
+                    <label for="modal-task-date">Due date</label>
+                    <input type="date" id="modal-task-date" name="due_date">
+                </div>
+                <div class="task-form-field">
+                    <label for="modal-task-priority">Priority</label>
+                    <select id="modal-task-priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="create-task-button"><i class="fa-solid fa-plus"></i> Add Task</button>
+        </form>
+    </section>
 </div>
 
 {% endblock %}
