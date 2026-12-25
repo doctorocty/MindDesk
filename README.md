@@ -161,7 +161,12 @@ Create a `.env` file in the project's root directory and configure your PostgreS
 
 ```env
 DATABASE_URL=your_postgresql_connection_string
+SECRET_KEY=generate-a-long-random-secret
+RATELIMIT_STORAGE_URI=redis://your-redis-host:6379/0
+ENVIRONMENT=development
 ```
+
+Generate a strong secret with `python -c "import secrets; print(secrets.token_hex(32))"`. Never commit real values. In production, set `ENVIRONMENT=production`, use HTTPS, and configure `SECRET_KEY` plus a persistent Redis URL for rate limiting. The application intentionally refuses to start in production if either production secret or shared rate-limit storage is missing. Session cookies are HttpOnly, Secure in production, and SameSite=Lax. POST forms use CSRF tokens. Password reset is currently unavailable until a real email/token delivery workflow is configured.
 
 Replace the placeholder with your actual connection string. Make sure PostgreSQL is running and the target database exists.
 
