@@ -72,15 +72,13 @@
 
             {% if logged_in %}
 
-                <a
-                    href="{{ url_for('logout') }}"
-                    class="dashboard-nav-link logout-link">
-
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-
-                    <span>Log Out</span>
-
-                </a>
+                <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="dashboard-nav-link logout-link">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Log Out</span>
+                    </button>
+                </form>
 
             {% else %}
 
@@ -320,6 +318,7 @@
                                         'toggle_task_route',
                                         task_id=task.id
                                     ) }}">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
                                     <button
                                         type="submit"
@@ -733,6 +732,7 @@
         <p class="panel-eyebrow notes-eyebrow">NOTES</p>
         <h2 id="dashboardNoteTitle">Create a note</h2>
         <form method="POST" action="{{ url_for('create_note_route') }}" class="dashboard-task-form">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
             <label>Title
                 <input type="text" name="title" placeholder="Give your note a title" required>
             </label>
@@ -773,6 +773,7 @@
             method="POST"
             action="{{ url_for('create_task_route') }}"
             class="dashboard-task-form">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
             <label>
                 Task title
@@ -927,6 +928,7 @@
             <form
                 method="POST"
                 id="detailToggleForm">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
                 <button
                     type="submit"
@@ -942,6 +944,7 @@
             <form
                 method="POST"
                 id="detailDeleteForm">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
 
                 <button
                     type="submit"
@@ -966,6 +969,7 @@
         <p class="panel-eyebrow">YOUR PROGRESS</p>
         <h2 id="dashboardGoalTitle">Create a goal</h2>
         <form method="POST" action="{{ url_for('create_goal_route') }}" class="dashboard-task-form">
+{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
             <label>Goal title
                 <input type="text" name="title" placeholder="What would you like to accomplish?" required>
             </label>
