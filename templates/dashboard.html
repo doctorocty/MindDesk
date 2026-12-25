@@ -546,6 +546,10 @@
     </div>
 
 
+    <button type="button" class="panel-action note-action" data-modal-open="dashboardNoteModal">
+        <i class="fa-solid fa-plus"></i> Add Note
+    </button>
+
     {% if recent_notes %}
 
         <div class="dashboard-notes-list">
@@ -723,6 +727,24 @@
 
     </main>
 
+</div>
+
+<div class="dashboard-modal" id="dashboardNoteModal" data-modal>
+    <div class="dashboard-modal-overlay" data-modal-close></div>
+    <section class="dashboard-modal-card" role="dialog" aria-modal="true" aria-labelledby="dashboardNoteTitle">
+        <button type="button" class="dashboard-modal-close" data-modal-close aria-label="Close">&times;</button>
+        <p class="panel-eyebrow notes-eyebrow">NOTES</p>
+        <h2 id="dashboardNoteTitle">Create a note</h2>
+        <form method="POST" action="{{ url_for('create_note_route') }}" class="dashboard-task-form">
+            <label>Title
+                <input type="text" name="title" placeholder="Give your note a title" required>
+            </label>
+            <label>Note
+                <textarea name="content" placeholder="Write your thoughts here..."></textarea>
+            </label>
+            <button type="submit" class="dashboard-modal-submit">Save Note</button>
+        </form>
+    </section>
 </div>
 
 <div
