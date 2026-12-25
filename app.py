@@ -73,7 +73,7 @@ def signup():
         if password != confirm_password:
             return render_template("auth/signup.html", error="Passwords do not match.")
 
-        password_policy = re.compile(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,128}
+        password_policy = re.compile(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,128}$')
         if not password_policy.match(password):
             return render_template(
                 "auth/signup.html",
