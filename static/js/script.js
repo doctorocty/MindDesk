@@ -81,21 +81,27 @@
     }));
 
     const signupForm = document.querySelector(".auth-form");
-    if (signupForm) signupForm.addEventListener("submit", event => {
-      let valid = true;
-      const error = (id, message) => {
-        const node = document.getElementById(id);
-        if (node) { node.textContent = message; node.style.display = message ? "block" : "none"; }
-        if (message) valid = false;
-      };
-      const email = document.getElementById("email");
-      const password = document.getElementById("password");
-      const confirm = document.getElementById("confirm-password");
-      error("email-error", email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim()) ? "Please enter a valid email address." : "");
-      const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
-      error("password-error", password && !strong.test(password.value) ? "Use at least 8 characters with uppercase, lowercase, a number, and a special character." : "");
-      error("confirm-password-error", password && confirm && password.value !== confirm.value ? "Passwords do not match." : "");
-      if (!valid) event.preventDefault();
-    });
+    const confirmPassword = document.getElementById("confirm-password");
+    // Apply the strong-password rules only to signup, never to existing logins.
+    if (signupForm && confirmPassword) {
+      signupForm.addEventListener("submit", event => {
+        let valid = true;
+        const showError = (id, message) => {
+          const node = document.getElementById(id);
+          if (node) {
+            node.textContent = message;
+            node.style.display = message ? "block" : "none";
+          }
+          if (message) valid = false;
+        };
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        showError("email-error", email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? "Please enter a valid email address." : "");
+        const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,128}$/;
+        showError("password-error", password && !strong.test(password.value) ? "Use 8–128 characters with uppercase, lowercase, a number, and a special character." : "");
+        showError("confirm-password-error", password && password.value !== confirmPassword.value ? "Passwords do not match." : "");
+        if (!valid) event.preventDefault();
+      });
+    }
   });
 })();
