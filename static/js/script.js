@@ -1,254 +1,101 @@
-console.log("MindDesk is running.");
+// MindDesk shared interactions and persistent theme handling.
+(function () {
+  "use strict";
 
-const signupForm = document.querySelector(".auth-form");
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle("dark-mode", isDark);
+    document.body.classList.toggle("dark-mode", isDark);
+    const toggle = document.getElementById("themeToggle");
+    if (!toggle) return;
+    const icon = toggle.querySelector("i");
+    const label = toggle.querySelector("span");
+    if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    if (label) label.textContent = isDark ? "Light" : "Dark";
+    toggle.setAttribute("aria-pressed", String(isDark));
+  }
 
-if (signupForm) {
+  document.addEventListener("DOMContentLoaded", function () {
+    let saved = "light";
+    try { saved = localStorage.getItem("minddesk-theme") || "light"; } catch (_) {}
+    applyTheme(saved === "dark");
 
-    const emailInput = document.getElementById("email");
-    const emailError = document.getElementById("email-error");
-
-    const passwordInput = document.getElementById("password");
-const confirmPasswordInput = document.getElementById("confirm-password");
-
-const passwordError = document.getElementById("password-error");
-const confirmPasswordError = document.getElementById("confirm-password-error");
-
-    signupForm.addEventListener("submit", function (event) {
-
-        emailError.style.display = "none";
-emailError.textContent = "";
-
-passwordError.style.display = "none";
-passwordError.textContent = "";
-
-confirmPasswordError.style.display = "none";
-confirmPasswordError.textContent = "";
-
-        const email = emailInput.value.trim();
-
-        const emailPattern =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailPattern.test(email)) {
-
-            event.preventDefault();
-
-            emailError.textContent =
-                "Oh c'mon twin that ain't a valid email address.";
-
-            emailError.style.display = "block";
-        }
-
-        const password = passwordInput.value;
-const confirmPassword = confirmPasswordInput.value;
-
-const passwordPattern =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
-
-if (!passwordPattern.test(password)) {
-
-    event.preventDefault();
-
-    passwordError.textContent =
-        "Password must be at least 8 characters and include an uppercase letter, lowercase letter, number, and special character.";
-
-    passwordError.style.display = "block";
-}
-
-if (password !== confirmPassword) {
-
-    event.preventDefault();
-
-    confirmPasswordError.textContent =
-        "Passwords do not match.";
-
-    confirmPasswordError.style.display = "block";
-}
-
+    const themeToggle = document.getElementById("themeToggle");
+    if (themeToggle) themeToggle.addEventListener("click", function () {
+      const nextDark = !document.body.classList.contains("dark-mode");
+      try { localStorage.setItem("minddesk-theme", nextDark ? "dark" : "light"); } catch (_) {}
+      applyTheme(nextDark);
     });
 
-}
-
-const toggleButtons = document.querySelectorAll(".toggle-password");
-
-toggleButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const input = document.getElementById(button.dataset.target);
-
-       const icon = button.querySelector("i");
-
-if (input.type === "password") {
-
-    input.type = "text";
-
-    icon.classList.remove("fa-eye");
-    icon.classList.add("fa-eye-slash");
-
-} else {
-
-    input.type = "password";
-
-    icon.classList.remove("fa-eye-slash");
-    icon.classList.add("fa-eye");
-
-}
-    });
-
-});
-
-const lamp = document.getElementById("themeToggle");
-
-if (lamp) {
-
-    let angle = 0;
-    let velocity = 0;
-    let animationRunning = false;
-
-    const gravity = 0.22;
-    const damping = 0.985;
-
-    const glow = document.querySelector(".lamp-glow");
-
-    // Restore saved theme
-    if (localStorage.getItem("minddesk-theme") === "dark") {
-        document.body.classList.add("dark");
+    const greeting = document.querySelector("[data-local-greeting]");
+    if (greeting) {
+      const hour = new Date().getHours();
+      greeting.textContent = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
     }
 
-    function updateGlow() {
-        if (!glow) return;
+    const date = document.getElementById("dashboardDate");
+    if (date) date.textContent = new Intl.DateTimeFormat(undefined, {
+      weekday: "long", day: "numeric", month: "long"
+    }).format(new Date());
 
-        glow.style.opacity =
-            document.body.classList.contains("dark")
-                ? "1"
-                : "0";
-    }
-
-    updateGlow();
-
-    function animateLamp() {
-
-        velocity += (-angle) * gravity;
-        velocity *= damping;
-        angle += velocity;
-
-        lamp.style.transform = `rotate(${angle}deg)`;
-
-        if (Math.abs(angle) < 0.05 && Math.abs(velocity) < 0.05) {
-
-            lamp.style.transform = "rotate(0deg)";
-            angle = 0;
-            velocity = 0;
-            animationRunning = false;
-            return;
-
-        }
-
-        requestAnimationFrame(animateLamp);
-
-    }
-
-    lamp.addEventListener("click", () => {
-
-        document.body.classList.toggle("dark");
-
-        localStorage.setItem(
-            "minddesk-theme",
-            document.body.classList.contains("dark")
-                ? "dark"
-                : "light"
-        );
-
-        updateGlow();
-
-        velocity += 4;
-
-        if (!animationRunning) {
-            animationRunning = true;
-            requestAnimationFrame(animateLamp);
-        }
-
+    document.querySelectorAll("[data-modal-open]").forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const modal = document.getElementById(trigger.dataset.modalOpen);
+        if (!modal) return;
+        modal.classList.add("modal-visible");
+        document.body.classList.add("modal-open");
+        const input = modal.querySelector("input:not([type=hidden]), textarea, select");
+        if (input) input.focus({preventScroll:true});
+      });
     });
 
-}
-
-const themeToggle = document.getElementById("themeToggle");
-
-if (themeToggle) {
-
-    const savedTheme =
-        localStorage.getItem("minddesk-theme");
-
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-mode");
-    }
-
-
-    themeToggle.addEventListener("click", function () {
-
-        document.body.classList.toggle("dark-mode");
-
-        const isDark =
-            document.body.classList.contains("dark-mode");
-
-        localStorage.setItem(
-            "minddesk-theme",
-            isDark ? "dark" : "light"
-        );
-
+    document.querySelectorAll("[data-modal]").forEach(modal => {
+      const close = () => {
+        modal.classList.remove("modal-visible", "notes-modal-visible");
+        document.body.classList.remove("modal-open");
+      };
+      modal.querySelectorAll("[data-modal-close], .dashboard-modal-overlay, .notes-modal-close").forEach(button => button.addEventListener("click", close));
+      modal.addEventListener("click", event => { if (event.target === modal) close(); });
     });
 
-}
-
-    updateThemeButton();
-
-    themeToggle.addEventListener("click", function () {
-
-        document.body.classList.toggle("dark-mode");
-
-        const isDark =
-            document.body.classList.contains("dark-mode");
-
-        localStorage.setItem(
-            "minddesk-theme",
-            isDark ? "dark" : "light"
-        );
-
-        updateThemeButton();
-
-    });
-         
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const flashMessages =
-        document.querySelectorAll(".flash-message");
-
-    flashMessages.forEach(function (message) {
-
-        setTimeout(function () {
-
-            message.remove();
-
-        }, 4000);
-
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll("[data-modal].modal-visible, [data-modal].notes-modal-visible").forEach(modal => {
+        modal.classList.remove("modal-visible", "notes-modal-visible");
+      });
+      document.body.classList.remove("modal-open");
     });
 
-});
+    document.querySelectorAll(".flash-message").forEach(message => setTimeout(() => message.remove(), 4200));
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    const goalProgressBars = document.querySelectorAll(
-        ".dashboard-goal-progress-fill"
-    );
-
-    goalProgressBars.forEach(function (bar) {
-
-        const progress = bar.dataset.progress || 0;
-
-        bar.style.width = progress + "%";
-
+    document.querySelectorAll(".goal-progress-fill, .dashboard-goal-progress-fill").forEach(bar => {
+      const progress = Math.min(100, Math.max(0, Number(bar.dataset.progress) || 0));
+      bar.style.width = progress + "%";
     });
 
-});
+    document.querySelectorAll(".toggle-password").forEach(button => button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      const icon = button.querySelector("i");
+      if (!input) return;
+      input.type = input.type === "password" ? "text" : "password";
+      if (icon) icon.className = input.type === "password" ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+    }));
+
+    const signupForm = document.querySelector(".auth-form");
+    if (signupForm) signupForm.addEventListener("submit", event => {
+      let valid = true;
+      const error = (id, message) => {
+        const node = document.getElementById(id);
+        if (node) { node.textContent = message; node.style.display = message ? "block" : "none"; }
+        if (message) valid = false;
+      };
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const confirm = document.getElementById("confirm-password");
+      error("email-error", email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.value.trim()) ? "Please enter a valid email address." : "");
+      const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+      error("password-error", password && !strong.test(password.value) ? "Use at least 8 characters with uppercase, lowercase, a number, and a special character." : "");
+      error("confirm-password-error", password && confirm && password.value !== confirm.value ? "Passwords do not match." : "");
+      if (!valid) event.preventDefault();
+    });
+  });
+})();

@@ -40,7 +40,6 @@ from database import (
     delete_note
 )
 
-from datetime import datetime
 
 app = Flask(__name__)
 
@@ -231,19 +230,8 @@ def forgot_password():
 @app.route("/dashboard")
 def dashboard():
 
-    current_hour = datetime.now().hour
-
-    if current_hour < 12:
-
-        greeting = "Good morning"
-
-    elif current_hour < 18:
-
-        greeting = "Good afternoon"
-
-    else:
-
-        greeting = "Good evening"
+    # The visitor browser determines the greeting using its own timezone.
+    greeting = "Hello"
 
 
     user_id = session.get(

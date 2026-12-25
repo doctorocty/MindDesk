@@ -1937,3 +1937,21 @@ body.dark-mode .goal-action {
 .focus-start-button {
     text-decoration: none;
 }
+/* Recent notes are readable, distinct pink cards rather than unstructured text. */
+.dashboard-notes-list .dashboard-note-card {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding:14px 15px;
+  border:1px solid #f3cddd;
+  border-radius:14px;
+  background:#fff0f6;
+  box-shadow:0 3px 10px rgba(230,110,160,.06);
+}
+.dashboard-note-content { min-width:0; flex:1; }
+.dashboard-note-content h3 { margin:0 0 5px; color:#74465d; font-size:13px; font-weight:700; }
+.dashboard-note-content p { margin:0; color:#967989; font-size:11px; line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap; }
+.dashboard-note-date { color:#bf7c9d; font-size:10px; white-space:nowrap; }
+body.dark-mode .dashboard-notes-list .dashboard-note-card { background:#3a2b35; border-color:#5b3d4d; }
+body.dark-mode .dashboard-note-content h3 { color:#ffd8e8; }
+body.dark-mode .dashboard-note-content p, body.dark-mode .dashboard-note-date { color:#d5aabd; }

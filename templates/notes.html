@@ -3,6 +3,9 @@
 {% block title %}Notes{% endblock %}
 
 {% block content %}
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i><span>Dark</span></button>
+
+
 
 <div class="notes-page">
 
@@ -157,14 +160,15 @@
 
 <div
     class="notes-modal"
-    id="note-modal">
+    id="note-modal" data-modal>
 
+    <div class="notes-modal-backdrop" data-modal-close></div>
     <div class="notes-modal-content">
 
         <button
             type="button"
             class="notes-modal-close"
-            id="close-note-modal">
+            id="close-note-modal" data-modal-close>
 
             <i class="fa-solid fa-xmark"></i>
 
@@ -389,6 +393,15 @@ document.addEventListener("DOMContentLoaded", function () {
         "click",
         closeModal
     );
+
+    const modalBackdrop = modal.querySelector(".notes-modal-backdrop");
+    if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", closeModal);
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeModal();
+    });
 
 
     modal.addEventListener(

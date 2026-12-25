@@ -44,3 +44,21 @@ body.dark{
     --shadow:0 18px 50px rgba(0,0,0,.45);
 
 }
+/* Shared app palette for all workspace pages */
+:root {
+  --background: #fff8fb;
+  --surface: #ffffff;
+  --surface-soft: #fffafd;
+  --text: #3f3440;
+  --text-secondary: #95858d;
+  --border: #f2dce7;
+}
+html.dark-mode, body.dark-mode {
+  --background: #211d22;
+  --surface: #2b262c;
+  --surface-soft: #252127;
+  --text: #f8eef3;
+  --text-secondary: #bbaeb6;
+  --border: #403840;
+  color-scheme: dark;
+}
