@@ -637,3 +637,35 @@ body.dark-mode .delete-task-button:hover {
     }
 
 }
+
+/* MindDesk shared feature-page modal and theme polish */
+.minddesk-app, html.dark-mode body { background:var(--background); color:var(--text); }
+body.dark-mode .tasks-page, body.dark-mode .goals-page, body.dark-mode .notes-page, body.dark-mode .focus-page { background:var(--background); color:var(--text); }
+body.dark-mode .notes-header h1, body.dark-mode .notes-empty-state h2, body.dark-mode .note-card-content h3, body.dark-mode .focus-main h1, body.dark-mode .focus-time, body.dark-mode .focus-duration, body.dark-mode .tasks-header h1, body.dark-mode .task-create-header h2, body.dark-mode .task-list-header h2 { color:var(--text); }
+body.dark-mode .notes-header p, body.dark-mode .notes-empty-state p, body.dark-mode .note-card-content p, body.dark-mode .focus-description, body.dark-mode .focus-status, body.dark-mode .focus-today { color:var(--text-secondary); }
+body.dark-mode .note-card, body.dark-mode .task-item, body.dark-mode .task-create-card, body.dark-mode .focus-card { background:var(--surface); border-color:var(--border); }
+body.dark-mode .notes-modal-content, body.dark-mode .feature-modal-card { background:var(--surface); border-color:var(--border); color:var(--text); }
+body.dark-mode .notes-modal-content h2, body.dark-mode .feature-modal-card h2 { color:var(--text); }
+body.dark-mode .notes-form-group label, body.dark-mode .feature-modal-form label, body.dark-mode .task-form label, body.dark-mode .goal-form-field label { color:#d9ccd3; }
+body.dark-mode .notes-form-group input, body.dark-mode .notes-form-group textarea, body.dark-mode .feature-modal-form input, body.dark-mode .feature-modal-form textarea, body.dark-mode .feature-modal-form select { color:var(--text); background:#211d22; border-color:#49404a; }
+body.dark-mode .focus-card { box-shadow:0 12px 35px rgba(0,0,0,.22); }
+body.dark-mode .focus-timer-ring { border-color:#49353f; border-top-color:#ff9fc4; border-right-color:#ff9fc4; }
+body.dark-mode .focus-adjust-button { background:#3a2d35; border-color:#594252; }
+body.dark-mode .focus-today { border-color:var(--border); }
+body.dark-mode .tasks-back-button, body.dark-mode .goals-back-button { background:var(--surface); border-color:var(--border); color:var(--text-secondary); }
+body.dark-mode .notes-modal-close, body.dark-mode .feature-modal-close { background:#3d2c37; color:#ff9fc4; }
+body.dark-mode .theme-toggle { background:#332d34; border-color:#4a4149; color:#e9dce3; }
+.feature-header-actions { display:flex; align-items:center; gap:12px; }
+.feature-modal { position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center; padding:22px; box-sizing:border-box; }
+.feature-modal.modal-visible { display:flex; }
+.feature-modal-backdrop { position:absolute; inset:0; background:rgba(40,28,38,.36); backdrop-filter:blur(5px); }
+.feature-modal-card { position:relative; z-index:1; width:min(520px,100%); max-height:min(90vh,800px); overflow:auto; padding:30px; border:1px solid var(--border); border-radius:22px; background:#fff; box-shadow:0 24px 80px rgba(70,40,55,.2); color:var(--text); }
+.feature-modal-card h2 { margin:0 0 23px; font-size:25px; color:var(--text); }
+.feature-modal-close { position:absolute; top:17px; right:17px; width:34px; height:34px; border:0; border-radius:50%; background:#fff1f7; color:#ef5b9b; cursor:pointer; }
+.feature-modal-form { display:flex; flex-direction:column; gap:16px; }
+.feature-modal-form input, .feature-modal-form textarea, .feature-modal-form select { width:100%; box-sizing:border-box; padding:11px 13px; border:1px solid var(--border); border-radius:11px; background:var(--surface-soft); color:var(--text); font:inherit; font-size:13px; }
+.feature-modal-form textarea { min-height:100px; resize:vertical; }
+.feature-modal-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.feature-modal-form .create-task-button, .feature-modal-form .goal-submit-button { width:100%; min-height:44px; margin-top:3px; }
+body.modal-open { overflow:hidden; }
+@media(max-width:620px) { .feature-header-actions { width:100%; flex-wrap:wrap; } .feature-modal-card { padding:25px 20px; } .feature-modal-row { grid-template-columns:1fr; } }
