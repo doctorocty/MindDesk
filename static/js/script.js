@@ -96,11 +96,29 @@
         };
         const email = document.getElementById("email");
         const password = document.getElementById("password");
-        showError("email-error", email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? "Please enter a valid email address." : "");
+        // Match the browser's native type=email validation instead of a second regex.
+        showError("email-error", email && email.value.trim() && !email.checkValidity() ? "Please enter a valid email address." : "");
         const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,128}$/;
         showError("password-error", password && !strong.test(password.value) ? "Use 8–128 characters with uppercase, lowercase, a number, and a special character." : "");
         showError("confirm-password-error", password && password.value !== confirmPassword.value ? "Passwords do not match." : "");
         if (!valid) event.preventDefault();
+      });
+      signupForm.addEventListener("input", event => {
+        const target = event.target;
+        if (!target || !target.id) return;
+        const error = document.getElementById(target.id + "-error");
+        if (error) {
+          error.textContent = "";
+          error.style.display = "none";
+        }
+        if ((target.id === "password" || target.id === "confirm-password") && confirmPassword.value) {
+          const confirmError = document.getElementById("confirm-password-error");
+          if (confirmError) {
+            const message = document.getElementById("password").value === confirmPassword.value ? "" : "Passwords do not match.";
+            confirmError.textContent = message;
+            confirmError.style.display = message ? "block" : "none";
+          }
+        }
       });
     }
   });

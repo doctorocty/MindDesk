@@ -44,8 +44,8 @@ class SecurityTests(unittest.TestCase):
         )
 
     def test_login_uses_generic_failure_message(self):
-        mindesk.app.config.update(WTF_CSRF_ENABLED=False)
-        with patch.object(mindesk, "get_user_by_email", return_value=None):
+        minddesk.app.config.update(WTF_CSRF_ENABLED=False)
+        with patch.object(minddesk, "get_user_by_email", return_value=None):
             response = self.client.post(
                 "/login",
                 data={"email": "unknown@example.com", "password": "wrong"}
