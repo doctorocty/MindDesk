@@ -2,7 +2,7 @@
 
 {% block title %}Notes{% endblock %}
 
-{% block content %}
+{% block content %}\n<button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i><span>Dark</span></button>
 
 <div class="notes-page">
 
@@ -157,14 +157,14 @@
 
 <div
     class="notes-modal"
-    id="note-modal">
+    id="note-modal" data-modal>
 
     <div class="notes-modal-content">
 
         <button
             type="button"
             class="notes-modal-close"
-            id="close-note-modal">
+            id="close-note-modal" data-modal-close>
 
             <i class="fa-solid fa-xmark"></i>
 
